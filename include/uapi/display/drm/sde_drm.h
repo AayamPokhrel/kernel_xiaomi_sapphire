@@ -8,6 +8,9 @@
 #define _SDE_DRM_H_
 
 #include <drm/drm.h>
+#ifndef __KERNEL__
+#include <stdint.h>
+#endif
 
 #if defined(__cplusplus)
 extern "C" {
@@ -442,7 +445,7 @@ struct sde_drm_dest_scaler_data {
  * @post_clamp:         Post-clamp array values
  */
 struct sde_drm_csc_v1 {
-	__s64 ctm_coeff[SDE_CSC_MATRIX_COEFF_SIZE];
+	int64_t ctm_coeff[SDE_CSC_MATRIX_COEFF_SIZE];
 	__u32 pre_bias[SDE_CSC_BIAS_SIZE];
 	__u32 post_bias[SDE_CSC_BIAS_SIZE];
 	__u32 pre_clamp[SDE_CSC_CLAMP_SIZE];
