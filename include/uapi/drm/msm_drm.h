@@ -362,6 +362,17 @@ struct drm_msm_submitqueue_query {
 #define DRM_IOCTL_MSM_SUBMITQUEUE_CLOSE  DRM_IOW (DRM_COMMAND_BASE + DRM_MSM_SUBMITQUEUE_CLOSE, __u32)
 #define DRM_IOCTL_MSM_SUBMITQUEUE_QUERY  DRM_IOW (DRM_COMMAND_BASE + DRM_MSM_SUBMITQUEUE_QUERY, struct drm_msm_submitqueue_query)
 
+/*
+ * Expose refcounted RMFB2 ioctl through msm_drm.h so display HAL components
+ * that only include <drm/msm_drm.h> (such as libdrmutils when KERNEL_5_4
+ * is not defined) use DRM_IOCTL_MSM_RMFB2 instead of drmModeRmFB.
+ */
+#ifndef DRM_MSM_RMFB2
+#define DRM_MSM_RMFB2                  0x43
+#define DRM_IOCTL_MSM_RMFB2 DRM_IOW((DRM_COMMAND_BASE + \
+			DRM_MSM_RMFB2), unsigned int)
+#endif
+
 #if defined(__cplusplus)
 }
 #endif
