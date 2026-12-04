@@ -26,11 +26,11 @@
 &msm_gpu {
 	nvmem-cell-names = "speed_bin", "gaming_bin";
 	nvmem-cells = <&gpu_speed_bin &gpu_gaming_bin>;
-	qcom,ca-target-pwrlevel = <5>;
-	qcom,ca-busy-penalty = <12000>;
+	qcom,ca-target-pwrlevel = <4>;
+	qcom,ca-busy-penalty = <4000>;
 	qcom,enable-ca-jump;
-	qcom,pm-qos-wakeup-latency = <422>;
-	qcom,pm-qos-active-latency = <422>;
+	qcom,pm-qos-wakeup-latency = <150>;
+	qcom,pm-qos-active-latency = <150>;
 	vdd-supply = <&gpu_gx_gdsc>;
 	vddcx-supply = <&gpu_cx_gdsc>;
 	regulator-names = "vddcx", "vdd";
@@ -49,7 +49,7 @@
 	qcom,gpu-qdss-stm = <0xe1c0000 0x40000>;
 	qcom,min-access-length = <64>;
 	qcom,ubwc-mode = <1>;
-	qcom,initial-pwrlevel = <6>;
+	qcom,initial-pwrlevel = <5>;
 	qcom,chipid = <100728833>;
 	qcom,gpu-model = "Adreno610v2";
 	qcom,id = <0>;
@@ -133,8 +133,8 @@
 		#size-cells = <0>;
 		#address-cells = <1>;
 		qcom,gpu-pwrlevels-0 {
-			qcom,ca-target-pwrlevel = <5>;
-			qcom,initial-pwrlevel = <6>;
+			qcom,ca-target-pwrlevel = <4>;
+			qcom,initial-pwrlevel = <5>;
 			qcom,speed-bin = <0>;
 			#size-cells = <0>;
 			#address-cells = <1>;
@@ -204,8 +204,8 @@
 			};
 		};
 		qcom,gpu-pwrlevels-1 {
-			qcom,ca-target-pwrlevel = <4>;
-			qcom,initial-pwrlevel = <5>;
+			qcom,ca-target-pwrlevel = <3>;
+			qcom,initial-pwrlevel = <4>;
 			qcom,speed-bin = <235>;
 			#size-cells = <0>;
 			#address-cells = <1>;
@@ -275,8 +275,8 @@
 			};
 		};
 		qcom,gpu-pwrlevels-2 {
-			qcom,ca-target-pwrlevel = <3>;
-			qcom,initial-pwrlevel = <4>;
+			qcom,ca-target-pwrlevel = <2>;
+			qcom,initial-pwrlevel = <3>;
 			qcom,speed-bin = <216>;
 			#size-cells = <0>;
 			#address-cells = <1>;
@@ -346,8 +346,8 @@
 			};
 		};
 		qcom,gpu-pwrlevels-3 {
-			qcom,ca-target-pwrlevel = <2>;
-			qcom,initial-pwrlevel = <3>;
+			qcom,ca-target-pwrlevel = <1>;
+			qcom,initial-pwrlevel = <2>;
 			qcom,speed-bin = <157>;
 			#size-cells = <0>;
 			#address-cells = <1>;
@@ -393,8 +393,8 @@
 			};
 		};
 		qcom,gpu-pwrlevels-4 {
-			qcom,ca-target-pwrlevel = <1>;
-			qcom,initial-pwrlevel = <2>;
+			qcom,ca-target-pwrlevel = <0>;
+			qcom,initial-pwrlevel = <1>;
 			qcom,speed-bin = <127>;
 			#size-cells = <0>;
 			#address-cells = <1>;
