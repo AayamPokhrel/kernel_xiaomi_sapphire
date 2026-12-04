@@ -2325,6 +2325,7 @@ static SOC_ENUM_SINGLE_EXT_DECL(wcd937x_tx_ch_pwr_level_enum,
 extern int aw87xxx_set_profile(int dev_index, char *profile);
 extern int fsm_amp_switch(uint8_t pos_mask, bool on);
 extern int fsm_amp_set_scene(uint8_t pos_mask, int scene);
+extern int get_fsm_probe_complete_flag(void);
 
 #define EXT_SPK_MODE_OFF	11
 #define EXT_SPK_MODE_INVARIABLE	12
@@ -2352,6 +2353,9 @@ static int aw87xxx_dev_0_pa(unsigned int mode)
 {
 	int ret;
 
+	if (get_fsm_probe_complete_flag() == 1)
+		return -ENODEV;
+
 	pr_info("%s: aw87xxx_dev_0_mode %d\n", __func__, mode);
 	ret = aw87xxx_set_profile(0, aw_profile[mode]);
 	if (ret < 0)
@@ -2362,6 +2366,9 @@ static int aw87xxx_dev_0_pa(unsigned int mode)
 static int aw87xxx_dev_1_pa(unsigned int mode)
 {
 	int ret;
+
+	if (get_fsm_probe_complete_flag() == 1)
+		return -ENODEV;
 
 	pr_info("%s: aw87xxx_dev_1_mode %d\n", __func__, mode);
 	ret = aw87xxx_set_profile(1, aw_profile[mode]);
